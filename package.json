@@ -1,0 +1,13 @@
+﻿{
+  "name": "atchat",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A small web-based chatting app MVP.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,98 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ATchat</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" aria-labelledby="app-title">
+        <div class="brand-lockup">
+          <div class="brand-mark" aria-hidden="true">AT</div>
+          <div>
+            <h1 id="app-title">ATchat</h1>
+            <p>Simple web chat</p>
+          </div>
+        </div>
+
+        <div class="sidebar-stats">
+          <div class="stat-card">
+            <span class="stat-value" id="onlineCount">—</span>
+            <span class="stat-label">Online</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="messageCount">0</span>
+            <span class="stat-label">Messages</span>
+          </div>
+        </div>
+
+        <div class="sidebar-copy">
+          <p>Pick a name, send a message, and everyone connected to this server sees it in real time.</p>
+        </div>
+
+        <div class="sidebar-footer">
+          <span class="presence-dot" id="presenceDot" aria-hidden="true"></span>
+          <span id="serverStatus">Connecting…</span>
+        </div>
+      </aside>
+
+      <section class="chat-card" aria-label="Chat">
+        <header class="chat-header">
+          <div>
+            <p class="section-label">Chat</p>
+            <h2>Messages</h2>
+            <p class="mobile-presence" id="mobileOnlineCount" aria-live="polite"></p>
+          </div>
+          <span id="status" class="status">Connecting…</span>
+        </header>
+
+        <div class="messages-pane">
+          <div id="emptyState" class="empty-state">
+            <div class="empty-icon" aria-hidden="true">💬</div>
+            <p class="empty-title">No messages yet</p>
+            <p class="empty-copy">Be the first to say hello.</p>
+          </div>
+          <ol id="messages" class="messages" aria-live="polite"></ol>
+        </div>
+
+        <form id="messageForm" class="composer">
+          <label class="name-field">
+            <span class="field-label-row">
+              <span>Name</span>
+              <span id="nameStatus" class="name-status" aria-live="polite"></span>
+            </span>
+            <div class="name-control">
+              <input
+                id="nameInput"
+                maxlength="32"
+                placeholder="Generate a name"
+                autocomplete="nickname"
+              />
+              <button id="refreshNameButton" class="icon-button" type="button" aria-label="Generate a new name">
+                ↻
+              </button>
+            </div>
+          </label>
+          <label class="message-field">
+            <span class="field-label-row">
+              <span>Message</span>
+              <span id="charCount" class="char-count">0 / 500</span>
+            </span>
+            <input
+              id="messageInput"
+              maxlength="500"
+              placeholder="Write a message…"
+              autocomplete="off"
+              required
+            />
+          </label>
+          <button type="submit">Send</button>
+        </form>
+      </section>
+    </main>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
